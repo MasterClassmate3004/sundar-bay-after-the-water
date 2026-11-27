@@ -8,7 +8,7 @@ Open `index.html` in a browser. For a local web server, run `python3 -m http.ser
 
 ## What's included
 
-A two-promise opening, shared recovery budget, four projects, a storm response, one campaign scene, an election and two endings. Mechanics and outcomes are preliminary and have not been balanced. There is no audio, save system, complete campaign/debate or final art yet.
+An interactive six-location city board, shared recovery budget, location-based projects, a storm response, one campaign scene, an election and two endings. The older promise-selection opening has been removed while the city-management loop is being rebuilt. Mechanics and outcomes are preliminary and have not been balanced. There is no audio, save system, complete campaign/debate or final art yet.
 
 ## Harvest eligibility — action required
 
