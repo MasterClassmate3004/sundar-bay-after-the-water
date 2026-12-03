@@ -11,3 +11,6 @@ No image, music, voice or third-party asset files are included. CSS presentation
 | 2026-11-28 | Codex | Revised interactive map and gameplay loop | AI-authored | Experimental UI and code; not verified eligible |
 
 | 2026-12-04 | Codex | Godot project, code, text and geometric visual placeholders | AI-authored | Internal playtest only; replace/verify assets and assess AI contribution under jam rules |
+
+| 2026-12-04 | Kenney | Isometric city and buildings sprites | CC0 asset packs (2014) | Licenses included under godot/assets/kenney; mirrored from GeorgeQLe/assets-2d-isometric |
+| 2026-12-04 | Codex | Map layout and gameplay/UI updates | AI-authored | Prototype; project contribution limit remains unresolved |

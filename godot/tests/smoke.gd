@@ -6,6 +6,14 @@ func run_checks():
  root.add_child(game)
  game._begin()
  assert(game.phase == "play" and game.funds == 14)
+ for i in range(6):
+  var click = InputEventMouseButton.new()
+  click.button_index = MOUSE_BUTTON_LEFT
+  click.pressed = true
+  click.position = game.POSITIONS[i]
+  game._gui_input(click)
+  assert(game.selected == i)
+ game.selected = 0
  game._build("repair")
  assert(game.funds == 11 and game.ongoing.size() == 1)
  game._advance()

@@ -14,7 +14,13 @@ const PROJECTS = {
  "drainage":{"name":"Improve drainage","cost":3,"time":2,"stat":"safety"},
  "services":{"name":"Restore services","cost":2,"time":1,"stat":"services"}
 }
-const POSITIONS = [Vector2(220, 410), Vector2(390, 318), Vector2(540, 430), Vector2(705, 260), Vector2(835, 375), Vector2(910, 260)]
+const POSITIONS = [Vector2(390, 196), Vector2(525, 253), Vector2(255, 253), Vector2(660, 196), Vector2(795, 253), Vector2(390, 310)]
+const BUILDINGS = [preload("res://assets/kenney/buildingTiles_014.png"), preload("res://assets/kenney/buildingTiles_018.png"), preload("res://assets/kenney/buildingTiles_032.png"), preload("res://assets/kenney/buildingTiles_037.png"), preload("res://assets/kenney/buildingTiles_041.png"), preload("res://assets/kenney/buildingTiles_123.png")]
+const GROUND = preload("res://assets/kenney/cityTiles_066.png")
+const TREE = preload("res://assets/kenney/cityTiles_067.png")
+const PARK = preload("res://assets/kenney/cityTiles_054.png")
+const ROAD = preload("res://assets/kenney/cityTiles_073.png")
+const WATER = preload("res://assets/kenney/cityTiles_001.png")
 var sites = []
 var ongoing = []
 var selected := 0
@@ -24,6 +30,7 @@ var slots := 2
 var phase := "intro"
 var claim_corrected := false
 var summary := "Choose a building to meet its community and start work."
+var animation_time := 0.0
 var ui: Control
 var heading: Label
 var status: Label
@@ -37,6 +44,10 @@ func _ready():
  mouse_filter = Control.MOUSE_FILTER_STOP
  _setup_ui()
  _refresh()
+
+func _process(delta):
+ animation_time += delta
+ if phase == "play": queue_redraw()
 
 func _setup_ui():
  ui = Control.new()
@@ -108,7 +119,12 @@ func _refresh():
   _button("Enter Sundar Bay", _begin)
  elif phase == "play":
   var site = sites[selected]
-  details.text = "%s\n%s\n\n%s\n\nHousing: %s\nServices: %s\nProtection: %s" % [site.name, site.area, site.description, _condition(site.housing), _condition(site.services), _condition(site.safety)]
+  var resident_update = site.description
+  if selected == 0 and site.housing == 2:
+   resident_update = "Mira: The repairs are done. My neighbors finally have space to plan ahead."
+  elif selected == 2 and site.services == 2:
+   resident_update = "Samir: Children can learn again while the city works on housing."
+  details.text = "%s\n%s\n\n%s\n\nHousing: %s\nServices: %s\nProtection: %s" % [site.name, site.area, resident_update, _condition(site.housing), _condition(site.services), _condition(site.safety)]
   for key in PROJECTS:
    var p = PROJECTS[key]
    var b = _button("%s  ·  %s funds  ·  %s turn%s" % [p.name, p.cost, p.time, "s" if p.time > 1 else ""], _build.bind(key))
@@ -213,31 +229,42 @@ func _gui_input(event):
  if phase != "play": return
  if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
   for i in POSITIONS.size():
-   if Rect2(POSITIONS[i] - Vector2(65, 75), Vector2(130, 135)).has_point(event.position):
+   if Rect2(POSITIONS[i] - Vector2(67, 65), Vector2(134, 108)).has_point(event.position):
     selected = i
     summary = "Inspecting %s. Choose a project." % sites[i].name
     _refresh()
     return
 
 func _draw():
- # All geometry is AI-authored placeholder art for playtesting only.
- draw_rect(Rect2(0,0,1280,720), Color("95c9b2"))
- draw_rect(Rect2(0,500,980,220), Color("6db5c0"))
- draw_colored_polygon(PackedVector2Array([Vector2(0,220),Vector2(980,120),Vector2(980,500),Vector2(0,520)]), Color("c1d99f"))
- draw_line(Vector2(100,480),Vector2(910,250),Color("e6d4a2"),48,true)
- draw_line(Vector2(280,275),Vector2(750,500),Color("e6d4a2"),34,true)
- for i in POSITIONS.size():
-  var pos = POSITIONS[i]
-  if phase == "play" and i == selected:
-   draw_circle(pos + Vector2(0,30), 64, Color("f7d36c"))
-  var damaged = phase == "intro" or sites.is_empty() or sites[i].housing < 2
-  var wall = Color("e8b67b") if not damaged else Color("d9b995")
-  var roof = Color("c87558") if i < 3 else Color("678c9e")
-  draw_rect(Rect2(pos.x-39,pos.y-35,78,70),wall)
-  draw_colored_polygon(PackedVector2Array([pos+Vector2(-48,-35),pos+Vector2(0,-72),pos+Vector2(48,-35)]),roof)
-  draw_rect(Rect2(pos.x-12,pos.y+5,24,30),Color("765c4f"))
-  draw_rect(Rect2(pos.x-30,pos.y-20,16,17),Color("a8d2d5"))
-  draw_rect(Rect2(pos.x+14,pos.y-20,16,17),Color("a8d2d5"))
-  if phase != "intro" and not sites.is_empty():
-   var text = sites[i].name
-   draw_string(ThemeDB.fallback_font, pos+Vector2(-57,60), text, HORIZONTAL_ALIGNMENT_CENTER, 114, 13, Color("223f3a"))
+ # Background shapes are temporary UI geometry. Building and terrain sprites are Kenney CC0.
+ draw_rect(Rect2(0,0,1280,720), Color("91c9c2"))
+ draw_rect(Rect2(0,500,980,220), Color("65b4c0"))
+ draw_circle(Vector2(150, 160), 90, Color("aadac7"))
+ draw_circle(Vector2(820, 120), 130, Color("abd9be"))
+ var origin = Vector2(390, 139)
+ var building_cells = [Vector2i(1,1), Vector2i(3,1), Vector2i(1,3), Vector2i(3,-1), Vector2i(5,-1), Vector2i(3,3)]
+ for row in range(-1, 6):
+  for col in range(0, 7):
+   var pos = origin + Vector2((col-row)*67.5, (col+row)*28.5)
+   if pos.x < 70 or pos.x > 900 or pos.y < 110 or pos.y > 530: continue
+   var cell = Vector2i(col,row)
+   var tile = GROUND
+   if row == 2 or col == 2: tile = ROAD
+   elif (col*7 + row*5) % 9 == 0: tile = TREE
+   elif (col*3 + row*7) % 13 == 0: tile = PARK
+   elif row == 5 and col > 4: tile = WATER
+   draw_texture_rect(tile, Rect2(pos.x-67, pos.y-57, 134, 115), false)
+   var index = building_cells.find(cell)
+   if index >= 0:
+    var tint = Color.WHITE
+    if phase != "intro" and not sites.is_empty() and sites[index].housing < 2:
+     tint = Color(0.75,0.76,0.75)
+    if phase == "play" and selected == index:
+     draw_circle(pos + Vector2(0,12), 58 + 3 * sin(animation_time * 3), Color(1,0.83,0.38,0.55))
+    draw_texture_rect(BUILDINGS[index], Rect2(pos.x-67,pos.y-89,134,129), false, tint)
+    if phase != "intro" and not sites.is_empty():
+     draw_string(ThemeDB.fallback_font, pos+Vector2(-66,57), sites[index].name, HORIZONTAL_ALIGNMENT_CENTER, 132, 13, Color("173d39"))
+     for job in ongoing:
+      if job.site == index:
+       draw_circle(pos+Vector2(44,-45), 14, Color("f5b953"))
+       draw_string(ThemeDB.fallback_font, pos+Vector2(37,-39), str(job.remaining), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("173d39"))
