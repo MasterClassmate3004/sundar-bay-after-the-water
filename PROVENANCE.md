@@ -9,3 +9,5 @@ No image, music, voice or third-party asset files are included. CSS presentation
 | 2026-11-28 | Codex | Initial prototype and documentation | AI-authored | Internal playtesting only; check jam rules before release |
 
 | 2026-11-28 | Codex | Revised interactive map and gameplay loop | AI-authored | Experimental UI and code; not verified eligible |
+
+| 2026-12-04 | Codex | Godot project, code, text and geometric visual placeholders | AI-authored | Internal playtest only; replace/verify assets and assess AI contribution under jam rules |
