@@ -29,7 +29,7 @@ Working plan for two people, starting 28 November 2026. Replace Owner A and Owne
 - [ ] B: Write the itch.io game description independently; add controls, credits and original screenshots.
 - [ ] A + B: Submit to Harvest; verify the entry appears on the jam page. Target Thu 3 Dec evening IST.
 
-## Schedule / go-no-go gates
+## Original schedule / go-no-go gates (historical targets)
 
 - **28 Nov:** agree on scope; paper-test the opening; decide tools and owners.
 - **29 Nov:** playable first turn on two-district map, with actual budget and feedback.
@@ -58,3 +58,17 @@ Working plan for two people, starting 28 November 2026. Replace Owner A and Owne
 - [ ] Confirm exact deadline in live jam interface and whether changes after submission are allowed.
 - [ ] Research disaster recovery and community participation before claiming real-world accuracy.
 - [ ] Record results of playtests: player, confusion, observed behavior, fix and retest.
+
+## Current Godot draft handoff - 4 December
+
+- [x] Six locations, local recovery projects, persistent fund and two crews per turn.
+- [x] Four proxy citizen sprites with clickable conversations and conditional lines.
+- [x] Opening, six chapter briefings, storm, campaign claim, relief, debate and epilogues.
+- [x] Labeled asset reference, exact inventory and prioritized recreation brief.
+- [x] Automated checks for full winning and losing runs and key social-story conditions.
+- [ ] Team: review story voice, art direction, characters and gameplay when returning.
+- [ ] Team: create original world/portrait art according to docs/asset-recreation.md.
+- [ ] Add original or permitted licensed audio and volume/mute controls.
+- [ ] Confirm authorship eligibility, prepare browser export and test on itch.io.
+
+These checked items describe the prototype only, not a final game or completed submission.

@@ -1,0 +1,19 @@
+{
+  "ground": "res://assets/kenney/cityTiles_066.png",
+  "road": "res://assets/kenney/cityTiles_073.png",
+  "crossing": "res://assets/kenney/cityTiles_056.png",
+  "trees": "res://assets/kenney/cityTiles_044.png",
+  "park": "res://assets/kenney/cityTiles_054.png",
+  "lamp": "res://assets/kenney/cityTiles_050.png",
+  "water": "res://assets/kenney/cityTiles_001.png",
+  "homes": "res://assets/kenney/buildingTiles_014.png",
+  "shop": "res://assets/kenney/buildingTiles_018.png",
+  "school": "res://assets/kenney/buildingTiles_032.png",
+  "hillcrest": "res://assets/kenney/buildingTiles_109.png",
+  "clinic": "res://assets/kenney/buildingTiles_041.png",
+  "station": "res://assets/kenney/buildingTiles_123.png",
+  "homes_repaired": "res://assets/kenney/buildingTiles_022.png",
+  "shop_repaired": "res://assets/kenney/buildingTiles_030.png",
+  "school_repaired": "res://assets/kenney/buildingTiles_117.png",
+  "clinic_repaired": "res://assets/kenney/buildingTiles_048.png"
+}

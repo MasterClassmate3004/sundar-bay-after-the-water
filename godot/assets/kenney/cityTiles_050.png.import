@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkqslxaca7plg"
-path="res://.godot/imported/buildingTiles_099.png-bef51b55adf297ccff7b788a7a46196e.ctex"
+uid="uid://cbdafn71xksux"
+path="res://.godot/imported/cityTiles_050.png-2f9905d099ebee0cc3fb2e8c010c8f1f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/kenney/buildingTiles_099.png"
-dest_files=["res://.godot/imported/buildingTiles_099.png-bef51b55adf297ccff7b788a7a46196e.ctex"]
+source_file="res://assets/kenney/cityTiles_050.png"
+dest_files=["res://.godot/imported/cityTiles_050.png-2f9905d099ebee0cc3fb2e8c010c8f1f.ctex"]
 
 [params]
 

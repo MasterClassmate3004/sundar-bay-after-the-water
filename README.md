@@ -1,21 +1,30 @@
-# Sundar Bay: After the Water — playtest prototype
+# Sundar Bay: After the Water
 
-A small browser-based prototype exploring recovery, public decisions and an election in a fictional flooded city. This is a work in progress, not a jam-ready release.
+A first Godot story/gameplay draft about a fictional city recovering from a flood and facing an election. The active version is in **`godot/`**. Open `godot/project.godot` in Godot 4.7.2 and press **F5**.
 
-## Play locally
+## In this draft
 
-Open `index.html` in a browser. For a local web server, run `python3 -m http.server 8000` from this directory, then visit `http://localhost:8000`.
+A six-location illustrated city; four clickable residents and conditional conversations; a shared recovery fund and projects that take time; chapter briefings; a second storm; a campaign claim, relief-distribution decision and debate; winning and losing election outcomes with character epilogues; an optional umbrella callback.
 
-## What's included
+## Review and recreate
 
-An interactive six-location city board, shared recovery budget, location-based projects, a storm response, one campaign scene, an election and two endings. The older promise-selection opening has been removed while the city-management loop is being rebuilt. Mechanics and outcomes are preliminary and have not been balanced. There is no audio, save system, complete campaign/debate or final art yet.
+- [Story journey and current scope](docs/story-draft.md)
+- [Asset recreation checklist](docs/asset-recreation.md)
+- [Exact image inventory, dimensions and licenses](docs/asset-inventory.md)
+- [Labeled visual reference](docs/asset-reference.png)
+- [Task board](docs/task-board.md)
+- [Godot play/test instructions](godot/README.md)
 
-## Harvest eligibility — action required
+![Borrowed art used by the current draft](docs/asset-reference.png)
 
-The initial prototype code and text were AI-authored and are **not ready to submit** under the jam's limit on AI-written project work. Track and replace/rework contributions as required, and ask the organizers how they measure the limit. Do not treat human edits or line counts alone as proof of eligibility. Do not use AI-generated art/music, and write the itch.io game description yourselves. The jam requires open source and an itch.io browser build. See https://itch.io/jam/harvest and `PROVENANCE.md`.
+## Project structure
 
-The code is MIT licensed. No third-party art, fonts, music or other assets are bundled. CSS shapes and text are prototype UI, not final game art; verify any AI-generated visual elements with the organizers before using them.
+`godot/data/story.json` contains editable narrative; `godot/data/assets.json` maps semantic names to art. `godot/scripts/main.gd` runs the game and UI; `city_view.gd` handles world drawing and interaction. Existing code-drawn UI and licensed character proxies are first-draft presentation, not the final art direction.
 
-## Godot version
+The root `index.html`, `game.js` and `style.css` are the earlier JavaScript prototype, not the Godot version. They can still be opened locally. The Godot project has not been exported or verified on itch.io, and has no audio or save system yet. Its election and policy values are uncalibrated game parameters.
 
-An experimental Godot 4 project is in `godot/`; see [its README](godot/README.md). It uses AI-authored placeholder geometry and code, and has not been exported or tested on itch.io.
+## Credits and authorship
+
+Borrowed art is by Kenney, released under CC0; source and license details are in the inventory and alongside the images. Code and narrative drafts were produced with AI assistance; see [PROVENANCE.md](PROVENANCE.md). Harvest's contribution rules must be resolved before submission. The actual itch.io description must be written by the team independently. Rules: https://itch.io/jam/harvest
+
+Code is MIT licensed; included art retains its CC0 terms.

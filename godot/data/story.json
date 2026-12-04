@@ -1,0 +1,163 @@
+{
+  "intro": [
+    {
+      "who": "Leela",
+      "text": "The water went down three days ago. The work didn't. Welcome back to Sundar Bay, Mayor.",
+      "mood": "concerned"
+    },
+    {
+      "who": "Mira",
+      "text": "My daughter keeps asking when we can go home. I've run out of ways to say 'soon'.",
+      "mood": "sad"
+    },
+    {
+      "who": "Samir",
+      "text": "The school is a shelter. Families need a roof; children need a classroom. We have to make room for both.",
+      "mood": "concerned"
+    },
+    {
+      "who": "Leela",
+      "text": "Let's help this city bounce back. Start with a neighborhood, hear people out, then send a crew. Your fund must last until the election.",
+      "mood": "hopeful"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "A place to begin",
+      "objective": "Click Mira outside Harbor Homes. Talk to residents, then choose where your first crew goes.",
+      "who": "Leela",
+      "text": "Two crews. One recovery fund. Click a building to inspect it; click a person to hear what the numbers miss."
+    },
+    {
+      "title": "Two uses, one roof",
+      "objective": "Inspect the school. Restore access to lessons without closing the family's shelter.",
+      "who": "Samir",
+      "text": "I found a box of dry chalk. Now all I need is somewhere to use it. Temporary classes can run while the shelter stays open."
+    },
+    {
+      "title": "Promises meet the forecast",
+      "objective": "Review the campaign post. Prepare exposed locations before the storm at the end of this turn.",
+      "who": "Leela",
+      "text": "Another storm is forecast. I can't promise the drains will hold. Completed drainage helps locally; emergency crews can cover one neighborhood."
+    },
+    {
+      "title": "Bounce back, together",
+      "objective": "Inspect storm damage and redirect the crews. Earlier mistakes can still be repaired.",
+      "who": "Mira",
+      "text": "The rain stopped. The neighbors haven't. We've already started checking on each other. Tell us where the crews are going."
+    },
+    {
+      "title": "Help, headlines and handouts",
+      "objective": "Decide how to distribute the emergency grant. There is one more turn after this.",
+      "who": "Arun",
+      "text": "Someone suggested putting the mayor's face on every relief bag. I'd prefer the bags contain relief."
+    },
+    {
+      "title": "The public record",
+      "objective": "Answer the debate question, finish what you can, then face the election.",
+      "who": "Samir",
+      "text": "Voting matters. So does everything between elections. People will remember the school, the street and who listened."
+    }
+  ],
+  "residents": {
+    "Mira": {
+      "role": "Parent · Harbor organizer",
+      "site": 0,
+      "color": "ca795a",
+      "tile": "tile_0105.png",
+      "frames": [
+        "tile_0105.png",
+        "tile_0132.png",
+        "tile_0159.png"
+      ],
+      "base": "A shelter is somewhere to sleep. I want my daughter to have somewhere to live.",
+      "improved": "She put her schoolbag by the door tonight. A small thing. It felt like a future.",
+      "shelter": "The extra shelter space helps. Please don't let 'temporary' become where we spend years.",
+      "after_storm": "We're checking on the people next door. Recovery isn't just a thing that arrives from city hall.",
+      "ending_good": "Mira's family has safer accommodation. The neighborhood still wants a say in what comes next.",
+      "ending_bad": "Mira's housing remains insecure. She continues organizing with neighbors."
+    },
+    "Arun": {
+      "role": "Shopkeeper · Market Street",
+      "site": 1,
+      "color": "bf9347",
+      "tile": "tile_0024.png",
+      "frames": [
+        "tile_0024.png",
+        "tile_0051.png",
+        "tile_0078.png"
+      ],
+      "base": "The shop is dry. The road isn't. I can't rehire people who can't get here.",
+      "improved": "The first delivery arrived. Then a customer complained about the price of tea. Normality, at last.",
+      "shelter": "Some families have somewhere safer to stay. That matters more than a grand reopening photograph.",
+      "after_storm": "We shared what stock stayed dry. Tea is easier to make when you have neighbors.",
+      "ending_good": "Arun can reopen and reconnect with workers and customers.",
+      "ending_bad": "Disrupted access still limits Arun's shop and the livelihoods around it."
+    },
+    "Leela": {
+      "role": "Planner · City infrastructure",
+      "site": 4,
+      "color": "5a89a5",
+      "tile": "tile_0186.png",
+      "frames": [
+        "tile_0186.png",
+        "tile_0213.png",
+        "tile_0240.png"
+      ],
+      "base": "I can explain the risks. I can't make a three-week project finish by Friday because there's a camera coming.",
+      "improved": "The service route is working. There's still a difference between a ribbon-cutting and a system that lasts.",
+      "shelter": "Immediate help buys time. Use that time to make the next storm less frightening.",
+      "after_storm": "The forecast was a warning, not a verdict. Our next decisions still matter.",
+      "ending_good": "Leela keeps a public record of completed work and the risks still unresolved.",
+      "ending_bad": "Leela's risk report still lists vulnerable places that need investment."
+    },
+    "Samir": {
+      "role": "Teacher · School & Shelter",
+      "site": 2,
+      "color": "638264",
+      "tile": "tile_0429.png",
+      "frames": [
+        "tile_0429.png",
+        "tile_0456.png",
+        "tile_0483.png"
+      ],
+      "base": "Please don't reopen the school by putting families out. We need a classroom and a shelter plan.",
+      "improved": "Today someone asked for homework. I nearly cried. Then I gave them homework.",
+      "shelter": "There's more breathing room in the shelter. Lessons still need space and support.",
+      "after_storm": "The children drew the rain. Then they drew the people who helped. There were a lot of people.",
+      "ending_good": "Samir's students have access to lessons while families keep their shelter.",
+      "ending_bad": "Interrupted lessons and shelter needs still compete for scarce space."
+    }
+  },
+  "claim": {
+    "title": "A city isn't a campaign post",
+    "text": "Your campaign posts: 'Sundar Bay has completely recovered.' The opposition asks why some streets and families are still waiting. Residents can compare the claim with the city they live in.",
+    "options": [
+      "Publish the actual recovery report",
+      "Leave the claim online"
+    ]
+  },
+  "relief": {
+    "title": "What belongs on the relief bags?",
+    "text": "A grant has arrived. An adviser calls it an election opportunity. Emergency support can be useful policy; its purpose and distribution matter. You can fund targeted shelter now, distribute a broader package, or keep resources for projects.",
+    "options": [
+      "Target displaced households · 2 funds",
+      "Broader emergency package · 3 funds",
+      "Keep the fund for recovery projects"
+    ]
+  },
+  "debate": {
+    "title": "The town-hall debate",
+    "text": "The Sundar Citizens' Union asks: 'Why should people trust another term?' Choose what to put on the record. The moderator will compare it with what happened.",
+    "options": [
+      "Present what improved and what remains",
+      "Explain the revised recovery priorities",
+      "Promise complete recovery immediately"
+    ]
+  },
+  "easter": {
+    "title": "The missing umbrella",
+    "first": "LOST: one yellow umbrella. Last seen doing its best. If found, please return to the school noticeboard.",
+    "later": "FOUND: one yellow umbrella. Now covering the tea stall's donation box. Please return eventually. — Samir"
+  }
+}

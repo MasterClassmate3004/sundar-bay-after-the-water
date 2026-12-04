@@ -14,3 +14,6 @@ No image, music, voice or third-party asset files are included. CSS presentation
 
 | 2026-12-04 | Kenney | Isometric city and buildings sprites | CC0 asset packs (2014) | Licenses included under godot/assets/kenney; mirrored from GeorgeQLe/assets-2d-isometric |
 | 2026-12-04 | Codex | Map layout and gameplay/UI updates | AI-authored | Prototype; project contribution limit remains unresolved |
+
+| 2026-12-04 | Kenney | RPG Urban citizen proxy sprites | CC0 | Source: https://opengameart.org/content/rpg-urban-pack ; included license at godot/assets/characters/LICENSE.txt |
+| 2026-12-04 | Codex | Story draft, city renderer/UI, asset mappings, tests and recreation brief | AI-authored | First internal story/gameplay draft; original assets retain their creator/license |
